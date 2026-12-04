@@ -1,0 +1,29 @@
+// Caso de prueba con errores semánticos (cubre las 6 verificaciones obligatorias y extras)
+
+int contador = 0;
+float precio = 9.99;
+string nombre = "Ana";
+
+int duplicar(int n) {
+    return n * 2;
+}
+
+void saludar() {
+    return 1;                    // 6. return con valor en función void
+}
+
+int main() {
+    int contador = 5;            // Válido: shadowing de la global
+    float total;
+    int contador = 10;           // 2. Redeclaración en el mismo ámbito
+    total = precio * cantidad;   // 1. Variable no declarada (sin cascada)
+    contador = nombre;           // 3. Asignación con tipos incompatibles
+    nombre = nombre - "x";       // 4. Operación con tipos incompatibles
+    duplicar(1, 2);              // 5. Cantidad incorrecta de argumentos
+    total = saludar() + 1;       // Extra: función void usada en expresión
+    if (nombre) {                // Extra: condición no numérica
+        contador = 1;
+    }
+    edad(3);                     // 1. Función no declarada
+    return;                      // 6. return sin valor en función no-void
+}

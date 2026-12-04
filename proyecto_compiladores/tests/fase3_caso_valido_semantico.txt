@@ -1,0 +1,36 @@
+/* Caso de prueba válido - Fase 3
+   Incluye: variables globales y locales, ocultamiento (shadowing),
+   funciones con parámetros, recursión, promoción int -> float y
+   concatenación de strings. */
+
+float tasa = 0.15;
+int limite = 5;
+
+int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+float calcularTotal(float base, int cantidad) {
+    float subtotal = base * cantidad;        // promoción int -> float
+    float impuesto = subtotal * tasa;
+    return subtotal + impuesto;
+}
+
+int main() {
+    int limite = 3;                          // oculta la global 'limite'
+    float precio = 20;                       // promoción int -> float en inicialización
+    int fact = factorial(limite);
+    float total = calcularTotal(precio, fact);
+    string etiqueta = "Total" + " final: ";  // concatenación de strings
+
+    if (total > 50) {
+        float descuento = total * 0.1;
+        total = total - descuento;
+    }
+
+    imprimir(etiqueta, total);
+    return 0;
+}

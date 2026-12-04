@@ -1,0 +1,7 @@
+// Caso de prueba con errores léxicos intencionales (Fase 1)
+
+int limite = $100;
+float precio = 12.34.56;
+string texto = "Cadena sin cerrar
+int valor = 50 @ 2;
+/* Comentario multilínea sin cerrar al final del archivo

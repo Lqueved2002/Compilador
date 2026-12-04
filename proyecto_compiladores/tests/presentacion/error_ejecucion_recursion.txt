@@ -1,0 +1,9 @@
+// Caso de error de ejecución en MARS: recursión infinita (> 1000 llamadas anidadas)
+int infinito(int n) {
+    return infinito(n + 1);
+}
+
+void main() {
+    imprimir("Iniciando recursion infinita...");
+    imprimir(infinito(1));
+}

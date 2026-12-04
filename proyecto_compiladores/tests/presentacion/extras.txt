@@ -1,0 +1,23 @@
+// Caso de demostración de los +10 puntos extra (compilar con --cuadruplos --opt)
+// Demuestra: plegado de constantes (+2), float en MIPS (+3), string en MIPS (+2) y mirilla (+1)
+
+float promedioFloat(float a, int b) {
+    return (a + b) / 2.0;
+}
+
+void main() {
+    int constante = 2 * 3 + 4;           // Plegado de constantes: se reduce a 10 con --opt
+    float resultado = promedioFloat(7.5, constante);
+    string saludo = "Hola " + "MARS!";   // Concatenación de strings en MIPS
+
+    imprimir(saludo);
+    imprimir("Constante plegada:", constante);
+    imprimir("Promedio float:", resultado);
+
+    if (saludo == "Hola MARS!") {        // Comparación de strings en MIPS
+        imprimir("Cadenas iguales: OK");
+    }
+    if (resultado > 8.0) {               // Comparación de floats en MIPS
+        imprimir("Promedio mayor a 8.0");
+    }
+}

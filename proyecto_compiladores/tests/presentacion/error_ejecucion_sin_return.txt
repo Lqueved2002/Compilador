@@ -1,0 +1,13 @@
+// Caso de error de ejecución en MARS: función no-void que termina sin return
+int buscar(int x) {
+    if (x > 10) {
+        return x * 2;
+    }
+    // Si x <= 10, llega al final sin ejecutar return
+}
+
+void main() {
+    imprimir("Probando funcion sin return...");
+    int r = buscar(3);
+    imprimir("Resultado:", r);
+}

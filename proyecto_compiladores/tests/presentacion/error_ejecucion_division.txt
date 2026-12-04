@@ -1,0 +1,10 @@
+// Fase 4: prueba de error en tiempo de ejecución (división entre cero)
+int dividir(int a, int b) {
+    return a / b;
+}
+
+void main() {
+    imprimir("Antes de dividir");
+    imprimir(dividir(10, 0));
+    imprimir("Esto ya no se imprime");
+}

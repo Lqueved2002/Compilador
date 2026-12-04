@@ -1,0 +1,18 @@
+// Caso de prueba con 6 errores sintácticos intencionales de distinto tipo (Fase 2)
+
+int a = 10
+int b = 20;
+
+void prueba(int x) {
+    if (x > 0 {
+        x = x + 1;
+    }
+    int c = * 5;
+    while () {
+        x = x - 1;
+    }
+    else {
+        b = 0;
+    }
+    return x
+}

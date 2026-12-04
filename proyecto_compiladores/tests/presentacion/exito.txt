@@ -1,0 +1,44 @@
+// Caso de éxito completo para presentación en vivo (Bloque 1 - 4 pts)
+// Incluye: funciones, if-else, while, for y recursión (ejecutable en MARS 4.5)
+
+int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    } else {
+        return n * factorial(n - 1);
+    }
+}
+
+int sumarHasta(int limite) {
+    int suma = 0;
+    int i = 1;
+    while (i <= limite) {
+        suma = suma + i;
+        i = i + 1;
+    }
+    return suma;
+}
+
+void main() {
+    imprimir("=== DEMO COMPLETA ===");
+
+    int f = factorial(5);
+    imprimir("Factorial de 5:", f);
+
+    int s = sumarHasta(10);
+    imprimir("Suma de 1 a 10 (while):", s);
+
+    int pares = 0;
+    for (int k = 1; k <= 10; k = k + 1) {
+        if (k - (k / 2) * 2 == 0) {
+            pares = pares + k;
+        }
+    }
+    imprimir("Suma de pares 1..10 (for):", pares);
+
+    if (f > s) {
+        imprimir("El factorial es mayor que la suma");
+    } else {
+        imprimir("La suma es mayor o igual");
+    }
+}
